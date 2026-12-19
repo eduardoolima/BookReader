@@ -1,0 +1,14 @@
+
+{
+  "manifest_version": 3,
+  "name": "BookReader",
+  "version": "1.0.0",
+  "description": "Leitor de PDFs com experiência de leitura em formato de livro.",
+  "permissions": [
+    "storage"
+  ],
+  "action": {
+    "default_title": "BookReader",
+    "default_popup": "popup/popup.html"
+  }
+}

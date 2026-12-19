@@ -1,0 +1,41 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookReader</title>
+    <link rel="stylesheet" href="./popup.css">
+</head>
+<body>
+    <main class="popup">
+        <header class="header">
+            <h1>BookReader</h1>
+            <p>Seu leitor de livros em PDF</p>
+        </header>
+
+        <section class="document-section">
+            <div class="document-info">
+                <span class="document-label">Último documento</span>
+                <strong id="lastDocument">Nenhum documento aberto</strong>
+            </div>
+
+           
+        <input type="file" id="pdfFileInput" accept=".pdf,application/pdf" hidden>
+
+        <button id="openPdfButton" class="primary-button">
+            Abrir PDF
+        </button>
+
+        <p id="statusMessage" class="status-message"></p>
+
+        </section>
+
+        <footer class="footer">
+            <span>BookReader v1.0.0</span>
+        </footer>
+    </main>
+
+    <script type="module" src="./popup.js"></script>
+</body>
+</html>

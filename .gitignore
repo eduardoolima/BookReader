@@ -1,0 +1,21 @@
+# Dependências
+node_modules/
+
+# Build / empacotamento
+dist/
+build/
+.vite/
+
+# Arquivos de ambiente
+.env
+.env.*
+
+# Logs e cache
+*.log
+npm-debug.log*
+
+# Sistema operacional e editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

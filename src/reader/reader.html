@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookReader</title>
+    <link rel="stylesheet" href="./reader.css">
+</head>
+<body>
+    <header class="toolbar">
+        <h1>BookReader</h1>
+        <span id="documentName">Carregando documento...</span>
+    </header>
+
+    <main class="reader-container">
+        <section class="reader">        
+
+            <nav class="navigation">
+                <button class="navigationButton" data-action="first" title="Primeira página" disabled>|&#8592;</button>
+                <button class="navigationButton" data-action="back10" title="Voltar 10 páginas" disabled>&#8592; 10</button>
+                <button class="navigationButton previousPage" data-action="previous" title="Página anterior" disabled>&#8592;</button>
+
+                <span class="pageIndicator">0 / 0</span>
+
+                <button class="navigationButton nextPage" data-action="next" title="Próxima página" disabled>&#8594;</button>
+                <button class="navigationButton" data-action="next10" title="Avançar 10 páginas" disabled>10 &#8594;</button>
+                <button class="navigationButton" data-action="last" title="Última página" disabled>&#8594;|</button>
+            </nav>
+
+
+            <div class="reader-layout">
+                <aside class="zoom-sidebar">
+                    <div class="zoom-controls">
+                        <button id="zoomIn" title="Aumentar zoom">+</button>
+                        <span id="zoomLevel">100%</span>
+                        <button id="zoomOut" title="Diminuir zoom">−</button>
+                    </div>
+
+                    <div class="fit-controls">
+                        <button id="fitWidth" title="Ajustar à largura">Largura</button>
+                        <button id="fitHeight" title="Ajustar à altura">Altura</button>
+                        <button id="fitPage" title="Ajustar página inteira">Página</button>
+                        <button id="fullscreenButton" title="Tela cheia (F11)">⛶ Tela cheia</button>
+                    </div>
+                </aside>
+
+                <section id="readerContent" class="reader-content">
+                    <p>Preparando documento...</p>
+                </section>
+            </div>
+            
+            <nav class="navigation">
+                <button class="navigationButton" data-action="first" title="Primeira página" disabled>|&#8592;</button>
+                <button class="navigationButton" data-action="back10" title="Voltar 10 páginas" disabled>&#8592; 10</button>
+                <button class="navigationButton previousPage" data-action="previous" title="Página anterior" disabled>&#8592;</button>
+
+                <span class="pageIndicator">0 / 0</span>
+
+                <button class="navigationButton nextPage" data-action="next" title="Próxima página" disabled>&#8594;</button>
+                <button class="navigationButton" data-action="next10" title="Avançar 10 páginas" disabled>10 &#8594;</button>
+                <button class="navigationButton" data-action="last" title="Última página" disabled>&#8594;|</button>
+            </nav>
+
+
+        </section>
+    </main>
+
+    <script type="module" src="./reader.js"></script>
+</body>
+</html>

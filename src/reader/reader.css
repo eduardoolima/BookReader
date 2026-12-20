@@ -537,3 +537,104 @@ body,
         min-width: 120px;
     }
 }
+
+
+/* ========================================
+   Layout otimizado para aproveitar a tela
+======================================== */
+
+.reader-container {
+    width: 100%;
+    height: calc(100vh - 60px);
+    min-height: 0;
+    padding: 8px;
+    align-items: stretch;
+}
+
+.reader {
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    align-items: stretch;
+}
+
+.navigation {
+    flex-shrink: 0;
+    padding: 8px 12px;
+    gap: 12px;
+}
+
+.reader-layout {
+    width: 100%;
+    max-width: none;
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    align-items: stretch;
+    justify-content: stretch;
+    gap: 12px;
+}
+
+.zoom-sidebar {
+    width: 175px;
+    flex-shrink: 0;
+}
+
+.reader-content {
+    flex: 1;
+    width: auto;
+    max-width: none;
+    height: auto;
+    min-width: 0;
+    min-height: 0;
+    padding: 12px;
+    overflow: auto;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+.reader-content img {
+    flex-shrink: 0;
+}
+
+/* Modo livro: permite utilizar toda a largura disponível */
+.reader-layout.book-layout {
+    max-width: none;
+}
+
+/* Tela cheia */
+:fullscreen .reader-container {
+    width: 100%;
+    height: calc(100vh - 60px);
+    min-height: 0;
+}
+
+/* Telas menores */
+@media (max-width: 600px) {
+    .reader-container {
+        height: calc(100vh - 60px);
+        padding: 5px;
+    }
+
+    .reader {
+        min-height: 0;
+    }
+
+    .reader-layout {
+        flex-direction: column;
+        min-height: 0;
+    }
+
+    .zoom-sidebar {
+        width: 100%;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .reader-content {
+        flex: 1;
+        width: 100%;
+        min-height: 0;
+    }
+}

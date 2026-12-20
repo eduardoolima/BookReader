@@ -1,9 +1,8 @@
 
 import browser from "webextension-polyfill";
-import {
-    saveDocument,
-    getLastDocument
-} from "../services/storage.service.js";
+import {saveDocument, getLastDocument} from "../services/storage.service.js";
+import { initializeTheme } from "../services/theme.service.js";
+import "bootstrap-icons/font/bootstrap-icons.css";
 
 const openPdfButton = document.getElementById("openPdfButton");
 const continueReadingButton = document.getElementById("continueReadingButton");
@@ -98,3 +97,4 @@ pdfFileInput.addEventListener("change", async () => {
 
 
 loadLastDocument();
+initializeTheme("themeToggleButton");

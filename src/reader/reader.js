@@ -3,6 +3,9 @@ import * as pdfjsLib from "pdfjs-dist";
 import pdfjsWorker from "pdfjs-dist/build/pdf.worker.min.mjs?url";
 import { PdfPageRenderer } from "../services/pdf-renderer.service.js";
 import { PageFlip } from "page-flip";
+import { initializeTheme } from "../services/theme.service.js";
+import "bootstrap-icons/font/bootstrap-icons.css";
+import { initializePdfTheme } from "../services/pdf-theme.service.js";
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = pdfjsWorker;
 
@@ -296,7 +299,7 @@ async function initializeBookMode() {
 
     await renderBookWindow(currentPage - 1);
 
-    toggleViewModeButton.textContent = "Modo página";
+    toggleViewModeButton.innerHTML = "<i class='bi bi-file-text'></i> Modo página";
 }
 
 async function rebuildBookMode() {
@@ -448,7 +451,7 @@ async function destroyBookMode() {
     readerContent.classList.remove("book-mode");
     readerLayout.classList.remove("book-layout");
 
-    toggleViewModeButton.textContent = "Modo livro";
+    toggleViewModeButton.innerHTML = "<i class='bi bi-book'></i> Modo livro";
 
     await renderPage(currentPage);
     collectUnusedPdfImages();
@@ -780,3 +783,5 @@ function updateFullscreenButton() {
 fullscreenButton.addEventListener("click", toggleFullscreen);
 
 initializeReader();
+initializeTheme("themeToggleButton");
+initializePdfTheme("pdfThemeSelect");

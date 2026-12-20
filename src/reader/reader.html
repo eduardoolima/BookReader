@@ -11,6 +11,9 @@
     <header class="toolbar">
         <h1>BookReader</h1>
         <span id="documentName">Carregando documento...</span>
+        <button id="themeToggleButton" class="theme-toggle-button">
+            <i class="bi bi-moon-fill"></i> Modo escuro
+        </button>
     </header>
 
     <main class="reader-container">
@@ -31,20 +34,31 @@
 
             <div class="reader-layout">
                 <aside class="zoom-sidebar">
-                    <div class="zoom-controls">
-                        <button id="zoomIn" title="Aumentar zoom">+</button>
-                        <span id="zoomLevel">100%</span>
-                        <button id="zoomOut" title="Diminuir zoom">−</button>
+
+                    <div class="pdf-theme-control">
+                        <label for="pdfThemeSelect">Aparência do PDF</label>
+
+                        <select id="pdfThemeSelect">
+                            <option value="original">Original</option>
+                            <option value="sepia">Sépia</option>
+                            <option value="dark">Escuro</option>
+                        </select>
                     </div>
 
+                    <div class="zoom-controls">
+                        <button id="zoomIn" title="Aumentar zoom"><i class="bi bi-zoom-in"></i></button>
+                        <span id="zoomLevel">100%</span>
+                        <button id="zoomOut" title="Diminuir zoom"><i class="bi bi-zoom-out"></i></button>
+                    </div>                    
+
                     <div class="fit-controls">
-                        <button id="fitWidth" title="Ajustar à largura">Largura</button>
-                        <button id="fitHeight" title="Ajustar à altura">Altura</button>
-                        <button id="fitPage" title="Ajustar página inteira">Página</button>
+                        <button id="fitWidth" title="Ajustar à largura"><i class="bi bi-distribute-vertical"></i> Largura</button>
+                        <button id="fitHeight" title="Ajustar à altura"><i class="bi bi-distribute-horizontal"></i> Altura</button>
+                        <button id="fitPage" title="Ajustar página inteira"><i class="bi bi-file-text"></i> Página</button>
                         <button id="fullscreenButton" title="Tela cheia (F11)">⛶ Tela cheia</button>
                     </div>
 
-                    <button id="toggleViewMode" title="Alternar modo de leitura">Modo livro</button>
+                    <button id="toggleViewMode" title="Alternar modo de leitura"><i class="bi bi-book"></i> Modo livro</button>
 
                 </aside>
 

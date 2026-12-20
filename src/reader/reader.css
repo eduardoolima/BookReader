@@ -387,3 +387,153 @@ body {
         max-width: 100%;
     }
 }
+
+/* Botão de alternância de tema */
+.theme-toggle-button {
+    padding: 9px 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    background: transparent;
+    color: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.theme-toggle-button:hover {
+    background: #eee;
+}
+
+/* Transição suave entre temas */
+body,
+.toolbar,
+.reader-content,
+.zoom-sidebar,
+.navigation,
+.view-controls,
+.theme-toggle-button {
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+/* Tema escuro */
+:root[data-theme="dark"] body {
+    background: #1b1b1b;
+    color: #e5e5e5;
+}
+
+:root[data-theme="dark"] .toolbar {
+    background: #252525;
+    border-bottom-color: #3c3c3c;
+}
+
+:root[data-theme="dark"] #documentName {
+    color: #aaa;
+}
+
+:root[data-theme="dark"] .reader-content {
+    background: #303030;
+    color: #bbb;
+}
+
+:root[data-theme="dark"] .zoom-sidebar {
+    background: #252525;
+    box-shadow: 0 3px 15px #00000040;
+}
+
+:root[data-theme="dark"] .navigation button,
+:root[data-theme="dark"] .navigationButton,
+:root[data-theme="dark"] .view-controls button,
+:root[data-theme="dark"] .zoom-sidebar button {
+    background: #444;
+    color: #eee;
+}
+
+:root[data-theme="dark"] .navigation button:hover:not(:disabled),
+:root[data-theme="dark"] .navigationButton:hover:not(:disabled),
+:root[data-theme="dark"] .view-controls button:hover,
+:root[data-theme="dark"] .zoom-sidebar button:hover {
+    background: #5a5a5a;
+}
+
+:root[data-theme="dark"] #fullscreenButton {
+    background: #505050;
+}
+
+:root[data-theme="dark"] #toggleViewMode {
+    background: #505050;
+}
+
+:root[data-theme="dark"] .theme-toggle-button {
+    border-color: #555;
+    color: #eee;
+}
+
+:root[data-theme="dark"] .theme-toggle-button:hover {
+    background: #383838;
+}
+
+:root[data-theme="dark"] :fullscreen {
+    background: #1b1b1b;
+}
+
+/* O livro mantém as páginas brancas, como um livro físico. */
+:root[data-theme="dark"] #flipBook .book-page {
+    background: #fff;
+    color: #333;
+}
+
+:root[data-theme="dark"] #flipBook .page-placeholder {
+    color: #777;
+}
+
+/* Seletor de aparência do PDF */
+.pdf-theme-control {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    color: inherit;
+    font-size: 12px;
+}
+
+.pdf-theme-control select {
+    width: 100%;
+    padding: 9px 10px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    background: #fff;
+    color: #292929;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+/* Tema escuro do documento */
+:root[data-pdf-theme="dark"] #readerContent img,
+:root[data-pdf-theme="dark"] #flipBook .book-page img {
+    filter: invert(1) hue-rotate(180deg);
+}
+
+/* Tema sépia do documento */
+:root[data-pdf-theme="sepia"] #readerContent img,
+:root[data-pdf-theme="sepia"] #flipBook .book-page img {
+    filter: sepia(0.75) brightness(0.95);
+}
+
+/* Aparência do seletor no tema escuro da interface */
+:root[data-theme="dark"] .pdf-theme-control select {
+    background: #333;
+    color: #eee;
+    border-color: #555;
+}
+
+/* Ajuste para telas menores */
+@media (max-width: 600px) {
+    .pdf-theme-control {
+        width: auto;
+        min-width: 120px;
+    }
+}

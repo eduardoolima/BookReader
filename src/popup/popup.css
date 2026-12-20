@@ -82,3 +82,29 @@ body {
     color: #a33;
     font-size: 12px;
 }
+
+
+[hidden] {
+    display: none !important;
+}
+
+.settings-section {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid #ddd;
+}
+
+.setting-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 13px;
+    line-height: 1.4;
+    cursor: pointer;
+}
+
+.setting-option input {
+    margin: 2px 0 0;
+    cursor: pointer;
+}
+

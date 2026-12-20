@@ -1,5 +1,4 @@
-
-import { getLastDocument } from "../services/storage.service.js";
+import {getLastDocument, updateDocumentProgress} from "../services/storage.service.js";
 import * as pdfjsLib from "pdfjs-dist";
 import pdfjsWorker from "pdfjs-dist/build/pdf.worker.min.mjs?url";
 import { PdfPageRenderer } from "../services/pdf-renderer.service.js";
@@ -32,12 +31,17 @@ let bookPages = [];
 let bookRenderSequence = 0;
 
 let pdfDocument = null;
+let currentDocumentId = null;
 let currentPage = 1;
 let zoomMode = "page";
 let zoomFactor = 1;
 
 let resizeTimer = null;
 let lastBookContainerSize = null;
+
+let progressSaveTimer = null;
+
+const PROGRESS_SAVE_DELAY = 600;
 
 const MIN_ZOOM = 0.25;
 const MAX_ZOOM = 5;
@@ -90,8 +94,8 @@ async function initializeReader() {
         }
 
         documentName.textContent = savedDocument.name;
-
-        await loadPdf(savedDocument.file);
+        currentDocumentId = savedDocument.id;
+        await loadPdf(savedDocument.file, savedDocument.progress);        
 
     } catch (error) {
         console.error("Erro ao carregar documento:", error);
@@ -99,7 +103,7 @@ async function initializeReader() {
     }
 }
 
-async function loadPdf(file) {
+async function loadPdf(file, savedProgress = null) {
     if (!file) {
         throw new Error("Arquivo PDF não encontrado.");
     }
@@ -111,9 +115,34 @@ async function loadPdf(file) {
     pdfRenderer?.destroy();
     pdfRenderer = new PdfPageRenderer(pdfDocument, 8);        
 
-    currentPage = 1;
+    const savedPage = Number(savedProgress?.currentPage);
 
-    await renderPage(currentPage);
+    currentPage = Number.isInteger(savedPage)
+        ? Math.min(Math.max(savedPage, 1), pdfDocument.numPages)
+        : 1;
+
+    const validZoomModes = ["page", "width", "height"];
+
+    zoomMode = validZoomModes.includes(savedProgress?.zoomMode)
+        ? savedProgress.zoomMode
+        : "page";
+
+    const savedZoomFactor = Number(savedProgress?.zoomFactor);
+
+    zoomFactor = Number.isFinite(savedZoomFactor)
+        ? Math.min(Math.max(savedZoomFactor, MIN_ZOOM), MAX_ZOOM)
+        : 1;
+
+    viewMode = savedProgress?.viewMode === "book"
+        ? "book"
+        : "page";
+
+    if (viewMode === "book") {
+        await initializeBookMode();
+    } else {
+        await renderPage(currentPage);
+    }
+    
     updateNavigation();
 }
 
@@ -260,6 +289,7 @@ async function initializeBookMode() {
 
         updateNavigation();
         renderBookWindow(event.data);
+        scheduleProgressSave();
     });
 
     pageFlip.loadFromHTML(bookPages);
@@ -278,7 +308,6 @@ async function rebuildBookMode() {
         ? pageFlip.getCurrentPageIndex() + 1
         : currentPage;
 
-    currentPage = pageToPreserve;
 
     bookRenderSequence++;
 
@@ -406,18 +435,6 @@ async function renderBookWindow(centerIndex) {
     });
 }
 
-function clearBookPageImages() {
-    bookPages.forEach(pageElement => {
-        const placeholder = document.createElement("span");
-
-        placeholder.className = "page-placeholder";
-        placeholder.textContent =
-            `Página ${pageElement.dataset.pageNumber}`;
-
-        pageElement.replaceChildren(placeholder);
-    });
-}
-
 async function destroyBookMode() {
     bookRenderSequence++;
 
@@ -430,8 +447,6 @@ async function destroyBookMode() {
 
     readerContent.classList.remove("book-mode");
     readerLayout.classList.remove("book-layout");
-
-    await renderPage(currentPage);
 
     toggleViewModeButton.textContent = "Modo livro";
 
@@ -452,6 +467,7 @@ async function toggleViewMode() {
             viewMode = "page";
             await destroyBookMode();
         }
+        scheduleProgressSave();
     } catch (error) {
         console.error("Erro ao alternar modo de leitura:", error);
     }
@@ -549,6 +565,7 @@ async function navigateToPage(pageNumber) {
     try {
         await renderPage(currentPage);
         updateNavigation();
+        scheduleProgressSave();
     } catch (error) {
         console.error("Erro ao renderizar página:", error);
     }
@@ -668,6 +685,7 @@ async function changeZoom(factor) {
     zoomFactor = newZoomFactor;
 
     await renderPage(currentPage);
+    scheduleProgressSave();
 }
 
 async function setZoomMode(mode) {
@@ -679,6 +697,7 @@ async function setZoomMode(mode) {
     zoomFactor = 1;
 
     await renderPage(currentPage);
+    scheduleProgressSave();
 }
 
 zoomInButton.addEventListener("click", () => {
@@ -709,6 +728,29 @@ window.addEventListener("resize", () => {
     handleWindowResize()    
 });
 
+
+function getReadingProgress() {
+    return {
+        currentPage,
+        zoomMode,
+        zoomFactor,
+        viewMode
+    };
+}
+
+function scheduleProgressSave() {
+    clearTimeout(progressSaveTimer);
+
+    progressSaveTimer = setTimeout(async () => {
+        try {
+            await updateDocumentProgress(getReadingProgress(), currentDocumentId);
+        } catch (error) {
+            console.error("Erro ao salvar progresso:", error);
+        }
+    }, PROGRESS_SAVE_DELAY);
+}
+
+
 document.addEventListener("fullscreenchange", handleWindowResize);
 
 async function toggleFullscreen() {
@@ -736,14 +778,5 @@ function updateFullscreenButton() {
 }
 
 fullscreenButton.addEventListener("click", toggleFullscreen);
-
-document.addEventListener("fullscreenchange", () => {
-    updateFullscreenButton();
-
-    if (pdfDocument) {
-        renderPage(currentPage);
-    }
-});
-
 
 initializeReader();

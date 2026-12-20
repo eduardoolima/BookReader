@@ -20,15 +20,22 @@
                 <strong id="lastDocument">Nenhum documento aberto</strong>
             </div>
 
-           
-        <input type="file" id="pdfFileInput" accept=".pdf,application/pdf" hidden>
+            <button id="continueReadingButton" class="primary-button" style="margin-bottom: 5px;" hidden>
+                Continuar leitura
+            </button>
 
-        <button id="openPdfButton" class="primary-button">
-            Abrir PDF
-        </button>
+            <input
+                type="file"
+                id="pdfFileInput"
+                accept=".pdf,application/pdf"
+                hidden
+            >
 
-        <p id="statusMessage" class="status-message"></p>
+            <button id="openPdfButton" class="primary-button">
+                Abrir outro PDF
+            </button>
 
+            <p id="statusMessage" class="status-message"></p>
         </section>
 
         <footer class="footer">
